@@ -1,25 +1,32 @@
 
 import {
-  giwaSepoliaAutoRouteDeployment
+  giwaSepoliaAutoRouteDeployment,
+  giwaSepoliaTokenLockDeployment
 } from "@ammora-protocol/sdk";
 
 const deployment = giwaSepoliaAutoRouteDeployment;
 
-if (!deployment) {
-  throw new Error("Ammora deployment not found");
+if (deployment.chain.id !== 91342) {
+  throw new Error("GIWA Sepolia required");
 }
 
-if (deployment.chain.id !== 91342) {
-  throw new Error("Wrong network. GIWA Sepolia required.");
+if (deployment.contracts.launch.protocolVersion !== 4) {
+  throw new Error("V4 Launch deployment required");
 }
 
 console.log("NEXT - AMMORA DEPLOYMENT CHECK");
-console.log("Network:", deployment.chain.id);
-console.log("Deployment keys:", Object.keys(deployment));
-console.log("Contracts:");
-
+console.log("Chain:", deployment.chain.id);
 console.log(
-  JSON.stringify(deployment.contracts, null, 2)
+  "Config registry:",
+  deployment.contracts.launch.configRegistry
+);
+console.log(
+  "Launch factory:",
+  deployment.contracts.launch.factory
+);
+console.log(
+  "Token lock deployment:",
+  giwaSepoliaTokenLockDeployment
 );
 
-console.log("Read-only deployment check completed.");
+console.log("Read-only check completed.");
