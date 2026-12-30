@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXT | Ammora Swap</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d14;color:#f4f7fb;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{width:100%;max-width:440px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:55px}
+.logo{font-size:27px;font-weight:800;letter-spacing:4px;color:#55e0bd}
+.network{font-size:11px;color:#55e0bd;border:1px solid #245b50;padding:9px 12px;border-radius:20px}
+h1{font-size:37px;margin:0 0 9px}
+.sub{color:#8996a8;font-size:14px;margin-bottom:27px}
+.swap{background:#111a26;border:1px solid #263342;border-radius:23px;padding:20px}
+.panel{background:#0a121d;border:1px solid #263342;border-radius:15px;padding:17px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center}
+small{color:#8795a7}
+input{background:transparent;border:0;outline:0;color:white;font-size:29px;width:65%;margin-top:13px}
+.token{background:#1b2a38;padding:10px 14px;border-radius:20px;font-weight:bold}
+.arrow{text-align:center;color:#55e0bd;font-size:23px;margin:-5px 0 7px}
+.info{font-size:12px;color:#8b9aaa;display:flex;justify-content:space-between;padding:9px 2px}
+button{width:100%;padding:17px;border:0;border-radius:14px;background:#55e0bd;color:#07130f;font-size:15px;font-weight:bold;margin-top:13px}
+button:active{opacity:.8}
+button:disabled{opacity:.5}
+footer{text-align:center;color:#657385;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">NEXT.</div>
+<div class="network">GIWA SEPOLIA</div>
+</header>
+<h1>Swap tokens.</h1>
+<div class="sub">Simple trading powered by Ammora.</div>
+<div class="swap">
+<div class="panel">
+<div class="row"><small>You pay</small><small>ETH</small></div>
+<input id="eth" type="number" placeholder="0.0" min="0" step="any">
+</div>
+<div class="arrow">↓</div>
+<div class="panel">
+<div class="row"><small>You receive</small><span class="token">tAMM</span></div>
+<input id="tamm" type="text" placeholder="0.0" readonly>
+</div>
+<div class="info"><span>Protocol</span><span>Ammora</span></div>
+<div class="info"><span>Builder fee</span><span>1%</span></div>
+<div class="info"><span>Network</span><span>GIWA Sepolia</span></div>
+<button id="connect">Connect Wallet</button>
+</div>
+<footer>NEXT © 2026 · Powered by Ammora</footer>
+</div>
+<script>
+const connect=document.getElementById('connect');
+connect.onclick=async()=>{
+if(!window.ethereum){alert('Please install MetaMask');return;}
+try{
+const accounts=await window.ethereum.request({method:'eth_requestAccounts'});
+connect.textContent=accounts[0].slice(0,6)+'...'+accounts[0].slice(-4);
+}catch(e){alert(e.message);}
+};
+</script>
+</body>
+</html>
